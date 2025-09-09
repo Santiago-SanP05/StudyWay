@@ -1,0 +1,37 @@
+<div 
+  class="w-full h-auto rounded-2xl transition-all duration-300 ease-in-out flex flex-col items-center text-center mx-auto"
+  [ngClass]="isComplete ? 'border-emerald-500 bg-emerald-50' : ''"
+>
+  <div class="mb-4 relative z-0 flex justify-center items-center group">
+    <circle-progress
+      [percent]="percentage"
+      [radius]="size"
+      [outerStrokeWidth]="strokeWidth / 2"
+      [innerStrokeWidth]="strokeWidth"
+      [outerStrokeColor]="color"
+      [innerStrokeColor]="'#9f9f9f15'"
+      [animation]="true"
+      [animationDuration]="800"
+      [title]="percentage + '%'"
+      [titleFontSize]="'30'"
+      [titleFontWeight]="'900'"
+      [titleColor]="'#e1e1e1'"
+      [responsive]="true"
+      [renderOnClick]="false"
+      class="transition-transform duration-300 ease-in-out group-hover:scale-105"
+    >
+    </circle-progress>
+  </div>
+
+  <!-- Footer 
+  <div class="mt-2">
+    <p class="text-sm text-gray-600 leading-relaxed max-w-xs mx-auto mb-2">{{ description }}</p>
+    <p class="text-xs text-gray-500 font-medium my-1">{{ displayText }}</p>
+    <p class="text-xs text-gray-500">{{ timeInfo }}</p>
+    <div class="mt-3" *ngIf="isComplete">
+      <span class="inline-block bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+        ✓ Completado
+      </span>
+    </div>
+  </div> -->
+</div>

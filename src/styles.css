@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root{
+    --Blanco:#DCDFB3;
+    --Texto-Obscuro:#3A3A32;
+    --Verde-Obscuro:#3E6B02;
+    --Verde:#96DD1D;
+    --Amarillo:#DEFF3C;
+    --Fondo:#141720;
+    --borde:#d6d6d68f;
+
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* elimina scroll del body */
+}
+
+.scrollable-container {
+  height: 100%;
+  overflow-y: auto;
+  -ms-overflow-style: none;  /* IE y Edge */
+  scrollbar-width: none;      /* Firefox */
+}
+
+.scrollable-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+
+
