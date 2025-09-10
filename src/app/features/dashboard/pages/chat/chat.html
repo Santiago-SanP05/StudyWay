@@ -1,56 +1,78 @@
 <div class="w-full h-[100vh] text-red-100 bg-[var(--Fondo)] flex justify-between">
-    <!-- Parte Izquierda-->
+    <!-- Parte Izquierda -->
     <div class="w-[20%]">
         <div class="border-r-1 border-[var(--bordes)] h-full w-15 flex flex-col items-center pt-5 justify-between">
             <div class="w-full flex flex-col gap-6 items-center text-[var(--bordes)]">
                 <a routerLink="/" class="z-1">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 
+                     1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 
+                     1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 
+                     1.125-1.125V9.75M8.25 21h8.25" />
                     </svg>
-
                 </a>
                 <a href="">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.499 8.248h15m-15 7.501h15" />
                     </svg>
                 </a>
             </div>
-            
-            <div class=" p-2 border border-[var(--Fondo)] rounded-3xl  bg-gradient-to-r from-[var(--Amarillo)] via-[var(--Verde)] to-[var(--Verde-Obscuro)] mb-4">
+
+            <div
+                class="p-2 border border-[var(--Fondo)] rounded-3xl bg-gradient-to-r from-[var(--Amarillo)] via-[var(--Verde)] to-[var(--Verde-Obscuro)] mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="size-6 text-[var(--Fondo)]">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
-
             </div>
-
         </div>
-
     </div>
 
-    <!-- Prte Central-->
+    <!-- Parte Central -->
     <div class="w-[55%] flex items-end">
         <div class="w-full h-[91%] flex flex-col">
-            <div class="flex-1 overflow-y-auto p-2 space-y-2">
+            <div #scrollContainer class="flex-1 overflow-y-scroll scrollable-container p-3 space-y-2">
+                <div *ngFor="let msg of messages" [ngClass]="msg.role === 'user' ? 'text-right' : 'text-left'">
+
+                    <ng-container *ngIf="msg.content === 'loading'; else normalMsg">
+                        <span class="inline-flex items-center px-4 py-3 rounded-lg 
+                 bg-[var(--bordes)] text-white/80 space-x-2">
+                            <div class="flex items-end space-x-1">
+                                <span class="w-1 bg-white/70 rounded-full animate-pulse h-3 delay-0"></span>
+                                <span class="w-1 bg-white/70 rounded-full animate-pulse h-4 delay-75"></span>
+                                <span class="w-1 bg-white/70 rounded-full animate-pulse h-2 delay-150"></span>
+                                <span class="w-1 bg-white/70 rounded-full animate-pulse h-5 delay-225"></span>
+                                <span class="w-1 bg-white/70 rounded-full animate-pulse h-3 delay-300"></span>
+                            </div>
+                        </span>
+                    </ng-container>
+
+                    <ng-template #normalMsg>
+                        <span class="inline-block px-3 py-2 rounded-lg" [ngClass]="msg.role === 'user'
+            ? 'bg-[var(--Verde)] text-[var(--Fondo)]'
+            : 'bg-[var(--bordes)] text-white/80'">
+                            {{ msg.content }}
+                        </span>
+                    </ng-template>
+                </div>
             </div>
 
+            <!-- Input + Botón -->
             <div
                 class="border-t h-21 bg-[var(--Blanco)] rounded-[10px] flex flex-col items-center mb-5 border border-gray-800 p-1">
                 <div class="w-full flex flex-row justify-between items-center">
-                    <input type="text" placeholder="Escoge tu camino, ¿Como puedo ayudarte?."
+                    <input type="text" [(ngModel)]="userMessage" (keyup.enter)="sendMessage()"
+                        placeholder="Escoge tu camino, ¿Como puedo ayudarte?."
                         class="w-[90%] p-2 rounded focus:outline-none text-[var(--Texto-Obscuro)]" />
-                    <button
+                    <button (click)="sendMessage()"
                         class="w-7 h-7 mx-4 flex items-center justify-center bg-gradient-to-r from-[var(--Verde)] via-[var(--Verde)] to-[var(--Amarillo)] hover:opacity-90 transition rounded-[5px]">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="size-5 text-[var(--Texto-Obscuro)]">
+                            stroke="currentColor" class="size-6 text-black">
                             <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                                d="m5.25 4.5 7.5 7.5-7.5 7.5m6-15 7.5 7.5-7.5 7.5" />
                         </svg>
-
                     </button>
                 </div>
                 <div class="w-full h-7 flex items-center">
@@ -66,9 +88,7 @@
         </div>
     </div>
 
-
-    <!-- Parte Derecha-->
-    <div class=" w-[20%]">
-
+    <!-- Parte Derecha -->
+    <div class="w-[20%]">
     </div>
 </div>
