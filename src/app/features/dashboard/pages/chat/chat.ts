@@ -1,9 +1,8 @@
 import { Component, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http'; 
 import { AssistantService } from '../../../../core/services/moduleAssistant/assistant';
+import { NavbarChat } from '../../components/navbar-chat/navbar-chat'
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -13,9 +12,10 @@ interface ChatMessage {
 @Component({
   selector: 'app-chat',
   standalone: true,
-  imports: [RouterLink, FormsModule, CommonModule, HttpClientModule],
+  imports: [FormsModule, CommonModule,NavbarChat],
   templateUrl: './chat.html'
 })
+
 export class Chat implements AfterViewChecked {
   userMessage: string = '';
   messages: ChatMessage[] = [];
