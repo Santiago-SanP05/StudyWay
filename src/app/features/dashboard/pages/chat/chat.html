@@ -1,8 +1,36 @@
 <div class="w-full h-[100vh] text-red-100 bg-[var(--Fondo)] flex justify-center relative top-0 left-0">
     <app-navbar-chat></app-navbar-chat>
-    <div class="w-[55%] flex items-end">
+    <div class="w-full h-[100vh] flex justify-start items-end absolute top-0 left-0 py-10 px-8">
+        <button (click)="clearChat()"
+            class=" w-15 h-15 rounded-4xl border border-[var(--Fondo)] bg-gradient-to-r from-[var(--Amarillo)] via-[var(--Verde)] to-[var(--Verde-Obscuro)] flex items-center justify-center z-1">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="size-7 text-[var(--Fondo)]">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="w-[55%] flex items-end z-1">
         <div class="w-full h-[91%] flex flex-col">
             <div #scrollContainer class="flex-1 overflow-y-scroll scrollable-container p-3 space-y-2">
+                
+                <!-- Mensaje de bienvenida cuando no hay mensajes -->
+                <div *ngIf="messages.length === 0" class="flex items-center justify-center h-full">
+                    <div class="text-center space-y-4 animate-fade-in">
+                        <div class="text-6xl animate-bounce">💬</div>
+                        <h2 class="text-2xl font-semibold text-white/90">¡Hola! Soy tu asistente</h2>
+                        <p class="text-lg text-white/70 max-w-md">
+                            Comienza a explorar y aprender con StudyWay. ¿En qué puedo ayudarte hoy?
+                        </p>
+                        <div class="flex justify-center space-x-2 mt-6">
+                            <span class="w-2 h-2 bg-[var(--Verde)] rounded-full animate-pulse"></span>
+                            <span class="w-2 h-2 bg-[var(--Amarillo)] rounded-full animate-pulse delay-75"></span>
+                            <span class="w-2 h-2 bg-[var(--Verde-Obscuro)] rounded-full animate-pulse delay-150"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensajes del chat -->
                 <div *ngFor="let msg of messages" [ngClass]="msg.role === 'user' ? 'text-right' : 'text-left'">
 
                     <ng-container *ngIf="msg.content === 'loading'; else normalMsg">
@@ -29,10 +57,10 @@
             </div>
             <!-- Input + Botón -->
             <div
-                class="border-t h-21 bg-[var(--Blanco)] rounded-[10px] flex flex-col items-center mb-5 border border-gray-800 p-1 z-1">
+                class="border-t h-21 bg-[var(--Blanco)] rounded-[10px] flex flex-col items-center mb-5 border border-gray-800 p-1">
                 <div class="w-full flex flex-row justify-between items-center">
                     <input type="text" [(ngModel)]="userMessage" (keyup.enter)="sendMessage()"
-                        placeholder="Escoge tu camino, ¿Como puedo ayudarte?."
+                        placeholder="Escribe tu mensaje..."
                         class="w-[90%] p-2 rounded focus:outline-none text-[var(--Texto-Obscuro)]" />
                     <button (click)="sendMessage()"
                         class="w-7 h-7 mx-4 flex items-center justify-center bg-gradient-to-r from-[var(--Verde)] via-[var(--Verde)] to-[var(--Amarillo)] hover:opacity-90 transition rounded-[5px]">
