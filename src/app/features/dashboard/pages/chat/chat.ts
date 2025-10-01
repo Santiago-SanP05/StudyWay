@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { AssistantService } from '../../../../core/services/moduleAssistant/assistant';
 import { NavbarChat } from '../../components/navbar-chat/navbar-chat'
 
+
 interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
@@ -24,7 +25,6 @@ export class Chat implements AfterViewChecked {
   constructor(private assistantService: AssistantService) { }
 
   ngOnInit() {
-    // 👉 Cargar historial desde Local Storage
     const savedMessages = localStorage.getItem('chatMessages');
     if (savedMessages) {
       this.messages = JSON.parse(savedMessages);

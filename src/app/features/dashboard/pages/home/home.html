@@ -1,86 +1,89 @@
-<div class="min-h-screen w-full bg-[var(--Fondo)] pt-[10vh] scrollable-container relative flex justify-end">
+<div class="min-h-screen w-full bg-gradient-to-br from-[var(--bg-primary)] via-[var(--bg-secondary)] to-[var(--bg-tertiary)] pt-[10vh] scrollable-container relative flex justify-end">
   <app-navbar-home></app-navbar-home>
 
-  <div class=" top-0 left-0 absolute w-full h-full flex justify-end">
+  <div class="top-0 left-0 absolute w-full h-full flex justify-end">
     <div class="w-[85.5%] overflow-y-scroll scrollable-container">
-      <div class="mt-14 w-full flex justify-between items-center px-5">
+
+      <!-- Encabezado -->
+      <div class="mt-14 w-full flex justify-between items-center px-10">
         <div>
-          <h1 class="text-5xl font-medium text-[var(--Blanco)]">Hello,UserTest 😊</h1>
-          <p class="text-2xl text-[var(--Blanco)] font-light">Comienza a explorar y a aprender!</p>
+          <h1 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[var(--cyan-400)] via-[var(--blue-500)] to-[var(--purple-600)] animate-pulse">
+            👾 Hello, UserTest
+          </h1>
+          <p class="text-lg mt-3 tracking-wide" style="color: var(--text-gray-300)">Bienvenido al futuro, explora y aprende 🚀</p>
         </div>
-        <div class="w-55 ">
-          <app-progres-circle [startDate]="timeProgress.startDate" [color]="timeProgress.color"
-            [maxMonths]="timeProgress.maxMonths" [size]="100" [strokeWidth]="35">
+        <div class="w-55" style="filter: drop-shadow(var(--shadow-cyan))">
+          <app-progres-circle 
+            [startDate]="timeProgress.startDate" 
+            [color]="'var(--cyan-400)'"
+            [maxMonths]="timeProgress.maxMonths" 
+            [size]="130" 
+            [strokeWidth]="18">
           </app-progres-circle>
         </div>
-        
-        <!--Fin del contenedor princpal-->
       </div>
-      <div class="flex items-start px-5 w-full flex-col relative">
-        <div class="flex flex-row justify-between w-full mb-1 mt-1.5">
-          <p class="text-3xl text-[var(--Blanco)] font-medium">Discovery</p>
-          <p class="text-xl text-[var(--Blanco)] mr-6 font-light">ayuda inmediata</p>
-        </div>
-        <div
-          class="ml-0.5 absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-[var(--Blanco)]/20 via-[var(--Blanco)]/5 to-transparent">
-        </div>
 
-        <div class=" flex w-full justify-between">
-          <div class="border border-gray-500/30 w-[48%] rounded-2xl bg-gray-400/10 flex flex-col items-center">
-            <h1 class="text-xl font-medium">Apenes Ingresé, ¿Que Hago?</h1>
-            <div class="w-full h-[80%] p-2 mt-2 flex justify-between">
-              <div class="border w-[30%] rounded-xl p-1 text-sm text-center">Uno de los pasos para que hacerte conocer es tu imagen, Actualiza tu foto de perfil en Slack, Google y StarMeUp. </div>
-              <div class="border w-[30%] rounded-xl p-1 text-sm text-center">Tenemos que empezar aprendiendo y actualizandonos Completar todos los cursos obligatorios que llegarán al correo. </div>
-              <div class="border w-[30%] rounded-xl p-1 text-sm text-center">Mantente aprendiendo, solicitar tu licencia Udemy: <a target="_blank" href="https://university.globant.com/udemy-licenses/request" class="text-blue-300/20">aquí.</a> (Procura utilizarla todos lo días para que no se te sea retirada)</div>
+      <!-- Línea divisoria -->
+      <div class="mt-10 h-[2px] bg-gradient-to-r from-[var(--cyan-40)] via-[var(--purple-40)] to-[var(--pink-40)] ml-0.5"></div>
+
+      <!-- Discovery + Ayuda inmediata -->
+      <section class="mt-12 grid grid-cols-12 gap-8 px-10">
+
+        <!-- Discovery -->
+        <div class="col-span-7 backdrop-blur-xl rounded-3xl border shadow-lg p-8 relative overflow-hidden group" style="background: var(--white-5); border-color: var(--cyan-20)">
+          <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full blur-3xl group-hover:scale-150 transition" style="background: var(--cyan-20)"></div>
+          <h2 class="text-2xl font-bold mb-6 tracking-wide" style="color: var(--cyan-400)">🚀 Discovery</h2>
+          <div class="grid grid-cols-3 gap-6">
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-[var(--purple-20)] to-[var(--cyan-20)] border hover:scale-105 transition transform duration-300 text-center" style="border-color: var(--purple-30)">
+              <h3 class="text-lg font-semibold" style="color: var(--cyan-300)">✨ Personaliza tu perfil</h3>
+              <p class="text-sm mt-2" style="color: var(--text-gray-300)">Actualiza tu foto de perfil en Slack, Google y StarMeUp.</p>
             </div>
-          </div>
-          <div class="flex flex-row w-[50%] justify-between">
-            <app-mini-carousel></app-mini-carousel>
-            <div class="flex flex-col w-[55%]">
-              <a class="h-[47%] border mb-3.5 border-gray-500/30 w-full p-1 flex rounded-2xl bg-gray-400/10 transition-transform duration-300 ease-in-out hover:scale-105"
-                href="https://globant.enterprise.slack.com/archives/D09AA98RCTC" target="_blanck">
-                <img src="assets/img/photoPerfil1.png" alt="" class="w-auto h-[12vh] rounded-2xl mr-2">
-                <div>
-                  <p class="text-[var(--Blanco)] text-xl">Elizabeth Zapata Jaramillo</p>
-                  <p class="text-[var(--Blanco)]">Product Manager</p>
-                </div>
-              </a>
-
-              <a class="h-[47%] border border-gray-500/30 w-full p-1 flex rounded-2xl bg-gray-400/10 transition-transform duration-300 ease-in-out hover:scale-105"
-                href="https://globant.enterprise.slack.com/team/U029U7K1XPH" target="_blank">
-                <img src="assets/img/photoPerfil2.png" alt="" class="w-auto h-[12vh] rounded-2xl mr-2">
-                <div>
-                  <p class="text-[var(--Blanco)] text-xl">Mariana Gomez Palacio</p>
-                  <p class="text-[var(--Blanco)]">Operations Specialist</p>
-                </div>
-              </a>
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-[var(--pink-20)] to-[var(--blue-600)]/20 border hover:scale-105 transition transform duration-300 text-center" style="border-color: var(--pink-30)">
+              <h3 class="text-lg font-semibold" style="color: var(--pink-300)">📚 Cursos obligatorios</h3>
+              <p class="text-sm mt-2" style="color: var(--text-gray-300)">Completa los cursos enviados a tu correo.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-[var(--cyan-20)] to-[var(--purple-20)] border hover:scale-105 transition transform duration-300 text-center" style="border-color: var(--cyan-30)">
+              <h3 class="text-lg font-semibold" style="color: var(--purple-300)">🧠 Aprende con Udemy</h3>
+              <p class="text-sm mt-2" style="color: var(--text-gray-300)">
+                Solicita tu licencia 
+                <a href="https://university.globant.com/udemy-licenses/request" target="_blank" class="underline" style="color: var(--cyan-300)">aquí</a>.
+              </p>
             </div>
           </div>
         </div>
 
-      </div>
+        <!-- Ayuda inmediata -->
+        <div class="col-span-5 flex flex-col gap-6">
+          <h2 class="text-2xl font-bold tracking-wide" style="color: var(--purple-400)">🤝 Ayuda inmediata</h2>
+          <a class="backdrop-blur-xl p-4 rounded-2xl border flex items-center hover:scale-105 transition shadow-lg" style="background: var(--white-5); border-color: var(--purple-30)" href="https://globant.enterprise.slack.com/archives/D09AA98RCTC" target="_blank" onmouseover="this.style.borderColor='var(--cyan-400)'" onmouseout="this.style.borderColor='var(--purple-30)'">
+            <img src="assets/img/photoPerfil1.png" alt="Elizabeth" class="w-16 h-16 rounded-2xl mr-4 border-2" style="border-color: var(--cyan-40)">
+            <div>
+              <p class="text-lg font-semibold" style="color: var(--cyan-300)">Elizabeth Zapata Jaramillo</p>
+              <p class="text-sm" style="color: var(--text-gray-400)">Product Manager</p>
+            </div>
+          </a>
+          <a class="backdrop-blur-xl p-4 rounded-2xl border flex items-center hover:scale-105 transition shadow-lg" style="background: var(--white-5); border-color: var(--purple-30)" href="https://globant.enterprise.slack.com/archives/D09HL7T9MU7" target="_blank" onmouseover="this.style.borderColor='var(--pink-400)'" onmouseout="this.style.borderColor='var(--purple-30)'">
+            <img src="assets/img/photoPerfil2.png" alt="Mariana" class="w-16 h-16 rounded-2xl mr-4 border-2" style="border-color: var(--pink-40)">
+            <div>
+              <p class="text-lg font-semibold" style="color: var(--pink-300)">Mariana Gomez Palacio</p>
+              <p class="text-sm" style="color: var(--text-gray-400)">Operations Specialist</p>
+            </div>
+          </a>
+        </div>
 
+      </section>
 
+      <!-- Sección de Carrusel / Eventos -->
+      <section class="mt-14 backdrop-blur-xl rounded-3xl border shadow-lg p-10 mb-6 mx-10 relative overflow-hidden" style="background: var(--white-5); border-color: var(--gray-20)">
+        <div class="absolute -bottom-10 -left-10 w-60 h-60 rounded-full blur-3xl" style="background: var(--green-20)"></div>
+        <div class="absolute top-0 right-0 w-40 h-40 rounded-full blur-2xl" style="background: var(--cyan-20)"></div>
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[var(--cyan-400)] to-[var(--purple-500)]">📅 Próximos Eventos</h2>
+          <a href="#" class="text-sm hover:underline" style="color: var(--cyan-300)">Ver todos</a>
+        </div>
+        <app-mini-carousel></app-mini-carousel>
+      </section>
 
-
-
-
-      <!--
-    <section class="mb-16 flex gap-6 bg-gray-200/5 items-center justify-between p-6 rounded-4xl">
-      <div class="w-96">
-        <app-progres-circle
-          [title]="timeProgress.title"
-          [startDate]="timeProgress.startDate"
-          [color]="timeProgress.color"
-          [description]="timeProgress.description"
-          [maxMonths]="timeProgress.maxMonths"
-          [size]="150"
-          [strokeWidth]="15">
-        </app-progres-circle>
-      </div>
-      <app-mini-carousel></app-mini-carousel>
-    </section>
-    -->
     </div>
-
   </div>
+</div>

@@ -1,32 +1,194 @@
 @import "tailwindcss";
 
-:root{
-    --Blanco:#DCDFB3;
-    --Texto-Obscuro:#3A3A32;
-    --Verde-Obscuro:#3E6B02;
-    --Verde:#96DD1D;
-    --Amarillo:#DEFF3C;
-    --Fondo:#141720;
-    --borde:#d6d6d68f;
+/* Variables existentes */
+:root {
+  --Blanco: #DCDFB3;
+  --Texto-Obscuro: #3A3A32;
+  --Verde-Obscuro: #3E6B02;
+  --Verde: #96DD1D;
+  --Amarillo: #DEFF3C;
+  --Fondo: #141720;
+  --borde: #d6d6d68f;
 
+  --Fondo-40: rgba(20, 23, 32, 0.4);
+
+  --Verde-20: rgba(150, 221, 29, 0.2);
+  --Verde-30: rgba(150, 221, 29, 0.3);
+  --green-30: rgba(150, 221, 29, 0.3);
+  --Verde-40: rgba(150, 221, 29, 0.4);
+  --Verde-50: rgba(150, 221, 29, 0.5);
+
+  --white-70: rgba(255, 255, 255, 0.7);
+  --Blanco-80: rgba(220, 223, 179, 0.8);
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-90: rgba(255, 255, 255, 0.9);
+  --Blanco-90: rgba(220, 223, 179, 0.9);
+  --white-98: rgba(255, 255, 255, 0.98);
+
+
+  --borde-20: rgba(214, 214, 214, 0.2);
+  --borde-30: rgba(214, 214, 214, 0.3);
+
+  /* Nuevas variables de colores principales */
+  --bg-primary: #0f0f1a;
+  --bg-primary-30: rgba(15, 15, 26, 0.3);
+  --bg-secondary: #12122b;
+  --bg-tertiary: #1b1b3a;
+
+  /* Colores de acento */
+  --cyan-400: #38bdf8;
+  --cyan-500: #06b6d4;
+  --cyan-600: #0891b2;
+  --cyan-300: #67e8f9;
+
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+
+  --purple-400: #c084fc;
+  --purple-500: #a855f7;
+  --purple-600: #9333ea;
+  --purple-300: #d8b4fe;
+
+  --pink-300: #f9a8d4;
+  --pink-400: #f472b6;
+  --pink-500: #ec4899;
+  --pink-600: #db2777;
+
+  --gray-600: #4b5563;
+  --gray-200-80: rgba(229, 231, 235, 0.8);
+  --gray-200-90: rgba(229, 231, 235, 0.9);
+  --gray-800: #1f2937;
+
+
+  /* Colores de texto */
+  --text-gray-300: #d1d5db;
+  --text-gray-400: #9ca3af;
+
+  /* Colores con opacidad para fondos */
+  --white-5: rgba(255, 255, 255, 0.05);
+  --cyan-20: rgba(56, 189, 248, 0.2);
+  --cyan-30: rgba(56, 189, 248, 0.3);
+  --cyan-40: rgba(56, 189, 248, 0.4);
+  --cyan-60: rgba(56, 189, 248, 0.6);
+  --purple-20: rgba(168, 85, 247, 0.2);
+  --purple-30: rgba(168, 85, 247, 0.3);
+  --purple-40: rgba(168, 85, 247, 0.4);
+  --pink-20: rgba(236, 72, 153, 0.2);
+  --pink-30: rgba(236, 72, 153, 0.3);
+  --pink-40: rgba(244, 114, 182, 0.4);
+  --blue-20: rgba(37, 99, 235, 0.2);
+  --green-20: rgba(34, 197, 94, 0.2);
+  --gray-20: rgba(156, 163, 175, 0.2);
+
+  /* Sombras y glow effects */
+  --shadow-cyan: 0 0 20px rgba(56, 189, 248, 0.8);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
 }
+.Clear-theme {
+  /* Colores base - tonos claros y profesionales */
+  --Blanco: #dee1e9;
+  --Texto-Obscuro: #1e293b;
+  --Verde-Obscuro: #3E6B02;
+  --Verde: #96DD1D;
+  --Amarillo: #DEFF3C;
+  --Fondo: #141720;
+  --borde: #d6d6d68f;
 
-html, body {
+  --Text-chat: #ffffff;
+  --bg-chatMsg: #83cf00;
+
+
+  --Fondo-40: rgba(248, 250, 252, 0.4);
+
+  /* Verde profesional visible */
+  --Verde-20: rgba(22, 163, 74, 0.15);
+  --Verde-30: rgba(22, 163, 74, 0.25);
+  --green-30: rgba(22, 163, 74, 0.25);
+  --Verde-40: rgba(22, 163, 74, 0.35);
+  --Verde-50: rgba(22, 163, 74, 0.45);
+
+  /* Texto oscuro para contraste máximo */
+  --white-70: rgba(15, 23, 42, 0.7);
+  --Blanco-80: rgba(15, 23, 42, 0.8);
+  --white-80: rgba(15, 23, 42, 0.8);
+  --white-90: rgba(15, 23, 42, 0.9);
+  --Blanco-90: rgba(15, 23, 42, 0.9);
+  --white-98: rgba(15, 23, 42, 0.98);
+
+  /* Bordes bien definidos */
+  --borde-20: rgba(71, 85, 105, 0.6);
+  --borde-30: rgba(71, 85, 105, 0.8);
+
+  /* Fondos con ligero tinte gris para contraste */
+  --bg-primary: #ffffff;
+  --bg-primary-30: rgba(241, 245, 249, 0.3);
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #ebebeb;
+
+  /* Colores de acento más intensos y visibles */
+  --cyan-400: #0284c7;
+  --cyan-500: #0369a1;
+  --cyan-600: #075985;
+  --cyan-300: #06b6d4;
+
+  --blue-500: #1d4ed8;
+  --blue-600: #1e40af;
+
+  /* Grises más oscuros y contrastados */
+  --purple-400: #475569;
+  --purple-500: #334155;
+  --purple-600: #1e293b;
+  --purple-300: #64748b;
+
+  /* Verde más saturado y visible */
+  --pink-300: #059669;
+  --pink-400: #047857;
+  --pink-500: #065f46;
+  --pink-600: #064e3b;
+
+  --gray-600: #334155;
+  --gray-200-80: rgba(30, 41, 59, 0.8);
+  --gray-200-90: rgba(30, 41, 59, 0.9);
+  --gray-800: #cbd5e1;
+
+  /* Colores de texto más oscuros */
+  --text-gray-300: #1e293b;
+  --text-gray-400: #475569;
+
+  /* Fondos con más opacidad para visibilidad */
+  --white-5: rgba(51, 65, 85, 0.08);
+  --cyan-20: rgba(2, 132, 199, 0.18);
+  --cyan-30: rgba(2, 132, 199, 0.28);
+  --cyan-40: rgba(2, 132, 199, 0.38);
+  --cyan-60: rgba(2, 132, 199, 0.55);
+  --purple-20: rgba(71, 85, 105, 0.18);
+  --purple-30: rgba(71, 85, 105, 0.28);
+  --purple-40: rgba(71, 85, 105, 0.38);
+  --pink-20: rgba(5, 150, 105, 0.18);
+  --pink-30: rgba(5, 150, 105, 0.28);
+  --pink-40: rgba(5, 150, 105, 0.38);
+  --blue-20: rgba(29, 78, 216, 0.18);
+  --green-20: rgba(22, 163, 74, 0.18);
+  --gray-20: rgba(71, 85, 105, 0.18);
+
+  /* Sombras más visibles */
+  --shadow-cyan: 0 4px 12px rgba(2, 132, 199, 0.25);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+}
+html,
+body {
   height: 100%;
   margin: 0;
-  overflow: hidden; /* elimina scroll del body */
+  overflow: hidden;
 }
 
 .scrollable-container {
   height: 100%;
   overflow-y: auto;
-  -ms-overflow-style: none;  /* IE y Edge */
-  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .scrollable-container::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
 }
-
-
-

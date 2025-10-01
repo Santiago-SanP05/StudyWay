@@ -1,44 +1,61 @@
-<div class="fixed top-4 left-1/2 -translate-x-1/2 transition-all duration-500 ease-in-out z-[9999]" [ngClass]="isCollapsed 
-    ? 'w-12 h-12 rounded-full bg-[var(--Verde)] flex items-center justify-center text-white' 
-    : 'w-[40%] h-12 rounded-2xl bg-[var(--Blanco)] shadow-md'">
+<div class="fixed top-4 left-1/2 -translate-x-1/2 transition-all duration-500 ease-in-out z-[9999]"
+  [ngClass]="isCollapsed 
+    ? 'w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg ' 
+    : 'w-[40%] h-12 rounded-2xl backdrop-blur-md border shadow-lg'"
+  [style.background]="isCollapsed ? 'var(--Verde)' : 'var(--Fondo-40)'"
+  [style.box-shadow]="isCollapsed ? '0 10px 15px -3px var(--Verde-40)' : '0 10px 15px -3px var(--borde-20)'"
+  [style.border-color]="isCollapsed ? 'transparent' : 'var(--borde-30)'">
 
-    <ng-container *ngIf="!isCollapsed">
-        <nav class="flex justify-between items-center h-full px-4  text-center">
-            <div class="flex items-center">
-                <div class="w-7 h-7 rounded-2xl bg-[var(--Verde)] flex justify-center items-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                        class="size-5">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-                    </svg>
-                </div>
-                <h4 class="px-2">UserTest</h4>
-            </div>
-            <button (click)="toggleNavbar()" class="mr-7 px-2 rounded-md ">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-5">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5 5.25 5.25" />
-                </svg>
+  <!-- Navbar expandido -->
+  <ng-container *ngIf="!isCollapsed">
+    <nav class="flex justify-between items-center h-full px-4 text-center" style="color: var(--Blanco)">
+      
+      <!-- Usuario -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--Verde)] to-[var(--Verde-Obscuro)] 
+                    flex justify-center items-center shadow-md" style="box-shadow: 0 4px 6px -1px var(--Verde-40)">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            class="size-5" style="color: var(--Blanco)">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+          </svg>
+        </div>
+        <h4 class="px-1 font-medium" style="color: var(--Blanco-90)">UserTest</h4>
+      </div>
 
-            </button>
-            <a routerLink="/Chat" class="px-5 py-1 rounded-lg font-semibold 
-        bg-gradient-to-r from-[var(--Amarillo)] via-[var(--Verde)] to-[var(--Verde-Obscuro)]
-        hover:opacity-70 transition">
-                Chat
-            </a>
+      <!-- Botón toggle -->
+      <button (click)="toggleNavbar()" 
+        class="mr-7 p-1 rounded-md transition"
+        style="color: var(--Blanco-80)"
+        onmouseover="this.style.background='var(--Verde-20)'; this.style.boxShadow='0 0 12px var(--Verde)'; this.classList.add('animate-pulse')"
+        onmouseout="this.style.background='transparent'; this.style.boxShadow='none'; this.classList.remove('animate-pulse')">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" class="size-5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 9V4.5M9 9H4.5M9 9 3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5 5.25 5.25" />
+        </svg>
+      </button>
 
-        </nav>
-    </ng-container>
+      <!-- Botón Chat -->
+      <a routerLink="/Chat"
+        class="px-5 py-1 rounded-lg font-semibold shadow-md transition bg-gradient-to-r from-[var(--Amarillo)] via-[var(--Verde)] to-[var(--Verde-Obscuro)]"
+        style="color: var(--white-98); box-shadow: 0 4px 6px -1px var(--Verde-30)"
+        onmouseover="this.style.opacity='0.8'; this.style.boxShadow='0 0 18px var(--Verde)'"
+        onmouseout="this.style.opacity='1'; this.style.boxShadow='0 4px 6px -1px var(--Verde-30)'">
+        Chat
+      </a>
+    </nav>
+  </ng-container>
 
-    <ng-container *ngIf="isCollapsed">
-        <button (click)="toggleNavbar()" class="w-full h-full flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="size-5">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
-            </svg>
-
-        </button>
-    </ng-container>
+  <!-- Navbar colapsado -->
+  <ng-container *ngIf="isCollapsed">
+    <button (click)="toggleNavbar()" 
+      class="w-full h-full flex items-center justify-center transition hover:scale-110">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+        stroke="currentColor" class="size-5" style="color: var(--Blanco)">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+      </svg>
+    </button>
+  </ng-container>
 </div>
