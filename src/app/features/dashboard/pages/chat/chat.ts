@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AssistantService } from '../../../../core/services/moduleAssistant/assistant';
 import { NavbarChat } from '../../components/navbar-chat/navbar-chat'
+import { MarkdownModule } from 'ngx-markdown'; // 👈 aquí
 
 
 interface ChatMessage {
@@ -13,7 +14,12 @@ interface ChatMessage {
 @Component({
   selector: 'app-chat',
   standalone: true,
-  imports: [FormsModule, CommonModule, NavbarChat],
+  imports: [
+    FormsModule,
+    CommonModule,
+    NavbarChat,
+    MarkdownModule
+  ],
   templateUrl: './chat.html'
 })
 export class Chat implements AfterViewChecked {

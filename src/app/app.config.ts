@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 
 import { NgCircleProgressModule } from 'ng-circle-progress';
-
+import { MarkdownModule } from 'ngx-markdown'; // 👈 aquí
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -12,10 +12,9 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    // Configuración de ng-circle-progress
+    // Configuración global de ng-circle-progress
     importProvidersFrom(
       NgCircleProgressModule.forRoot({
-        // Configuración global por defecto
         radius: 80,
         space: -10,
         outerStrokeWidth: 12,
@@ -27,6 +26,8 @@ export const appConfig: ApplicationConfig = {
         responsive: true,
         renderOnClick: false
       })
-    )
+    ),
+    // Configuración global de Markdown
+    importProvidersFrom(MarkdownModule.forRoot())
   ]
 };
