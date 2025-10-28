@@ -13,10 +13,9 @@
 
     <div class="w-[55%] flex items-end z-1">
         <div class="w-full h-[91%] flex flex-col">
-            <!-- #scrollContainer -->
-            <div  #scrollContainer class="flex-1 overflow-y-scroll scrollable-container space-y-3">
+            <!-- #scrollContainer  -->
+            <div  class="flex-1 overflow-y-scroll scrollable-container space-y-3">
                 
-                <!-- Mensaje de bienvenida cuando no hay mensajes -->
                 <div *ngIf="messages.length === 0" class="flex items-center justify-center h-full">
                     <div class="text-center space-y-4">
                         <div class="text-6xl animate-bounce">💬</div>

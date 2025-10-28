@@ -6,11 +6,9 @@
   [style.box-shadow]="isCollapsed ? '0 10px 15px -3px var(--Verde-40)' : '0 10px 15px -3px var(--borde-20)'"
   [style.border-color]="isCollapsed ? 'transparent' : 'var(--borde-30)'">
 
-  <!-- Navbar expandido -->
   <ng-container *ngIf="!isCollapsed">
     <nav class="flex justify-between items-center h-full px-4 text-center" style="color: var(--Blanco)">
       
-      <!-- Usuario -->
       <div class="flex items-center gap-2">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--Verde)] to-[var(--Verde-Obscuro)] 
                     flex justify-center items-center shadow-md" style="box-shadow: 0 4px 6px -1px var(--Verde-40)">
@@ -23,7 +21,6 @@
         <h4 class="px-1 font-medium" style="color: var(--Blanco-90)">UserTest</h4>
       </div>
 
-      <!-- Botón toggle -->
       <button (click)="toggleNavbar()" 
         class="mr-7 p-1 rounded-md transition"
         style="color: var(--Blanco-80)"
@@ -36,7 +33,6 @@
         </svg>
       </button>
 
-      <!-- Botón Chat -->
       <a routerLink="/Chat"
         class="px-5 py-1 rounded-lg font-semibold shadow-md transition bg-gradient-to-r from-[var(--Amarillo)] via-[var(--Verde)] to-[var(--Verde-Obscuro)]"
         style="color: var(--white-98); box-shadow: 0 4px 6px -1px var(--Verde-30)"
@@ -47,7 +43,6 @@
     </nav>
   </ng-container>
 
-  <!-- Navbar colapsado -->
   <ng-container *ngIf="isCollapsed">
     <button (click)="toggleNavbar()" 
       class="w-full h-full flex items-center justify-center transition hover:scale-110">
