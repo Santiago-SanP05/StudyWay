@@ -15,7 +15,7 @@ import { MiniCarousel } from '../../components/mini-carousel/mini-carousel'
 export class Home {
   timeProgress = {
     title: 'Tiempo Transcurrido',
-    startDate: new Date('2025-05-02'),
+    startDate: new Date('2025-06-02'),
     color: '#464464',
     description: 'Progreso temporal del proyecto',
     maxMonths: 6

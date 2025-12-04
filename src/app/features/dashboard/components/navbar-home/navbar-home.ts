@@ -10,7 +10,7 @@ import { ThemeService } from '../../../../core/services/theme/theme'
 })
 export class NavbarHome implements OnInit {
   Meses: number = 6;
-  DataStart: Date = new Date('2025-05-02');
+  DataStart: Date = new Date('2025-06-02');
 
   percentage: number = 0;
   displayText: string = '';
