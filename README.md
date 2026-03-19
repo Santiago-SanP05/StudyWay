@@ -1,59 +1,91 @@
-# StudyWay
+# 🚀 StudyWay  
+### Plataforma de apoyo inteligente para trainees
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.3.
+---
 
-## Development server
+## 📌 Descripción
 
-To start a local development server, run:
+**StudyWay** es una aplicación web diseñada para mejorar la productividad y experiencia de los trainees dentro de Globant.  
 
-```bash
-ng serve
-```
+La plataforma centraliza herramientas clave, accesos rápidos, información organizacional y funcionalidades de inteligencia artificial en un solo lugar, facilitando el día a día de los usuarios durante su proceso de formación.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🎯 Objetivo
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Optimizar el flujo de trabajo de los trainees mediante:
 
-```bash
-ng generate component component-name
-```
+- Acceso rápido a herramientas internas  
+- Centralización de información relevante  
+- Integración de inteligencia artificial para asistencia  
+- Mejora en la comunicación organizacional  
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 🧠 Funcionalidades principales
 
-## Building
+### ⚡ Accesos rápidos
+- Redirección directa a herramientas internas (ej: creación de tickets)
+- Reducción del tiempo en procesos repetitivos
 
-To build the project run:
+### 🤖 Integración con IA (GEAI)
+- Uso de la herramienta corporativa de IA (Globant Enterprise AI)
+- Asistencia para tareas, dudas y aprendizaje
+- Apoyo en el desarrollo de habilidades durante el training
 
-```bash
-ng build
-```
+### 📇 Información organizacional
+- Listado de coordinadores y contactos clave
+- Acceso rápido a comunicación mediante Slack
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 🎨 Interfaz moderna
+- Diseño enfocado en experiencia de usuario (UX/UI)
+- Navegación intuitiva y eficiente
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 🛠️ Tecnologías utilizadas
 
-```bash
-ng test
-```
+- **Frontend:** Angular, TypeScript  
+- **Estilos:** TailwindCSS  
+- **Diseño:** Figma  
+- **Arquitectura:** Modular (Angular best practices)  
+- **APIs:** Integración con servicios internos  
+- **IA:** GEAI (Globant Enterprise AI)  
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
+## 🚀 Instalación y ejecución
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 1. Clonar el repositorio
+``` git clone https://github.com/Santiago-SanP05/StudyWay.git```
+``` cd StudyWay  ```
 
-## Additional Resources
+### 2. Instalar dependencias
+``` npm install ```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 3. Ejecutar el proyecto
+``` ng serve ```
+
+### 4. Abrir en navegador
+``` http://localhost:4200```  
+
+## 📈 Impacto
+- Mejora en la eficiencia de trainees
+- Reducción del tiempo de acceso a herramientas internas
+- Centralización de recursos clave
+- Apoyo inteligente mediante IA
+
+## 🧑‍💻 Autor
+Santiago Santacruz Pinzon
+
+Desarrollador Frontend Angular
+
+- [(GitHub)](https://github.com/Santiago-SanP05)
+- [(LinkedIn)](https://www.linkedin.com/in/santiago-santacruz-pinzon-3b2951337/)
+
+## 📄 Licencia
+Este proyecto es de uso educativo y demostrativo.
+
+
+
